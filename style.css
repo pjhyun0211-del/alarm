@@ -1,0 +1,1009 @@
+/* variables */
+:root {
+  --bg-primary: #090d16;
+  --bg-secondary: #0f172a;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-bg-hover: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-focus: rgba(255, 255, 255, 0.2);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --primary-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+  --accent-purple: #a855f7;
+  --accent-pink: #ec4899;
+  --accent-cyan: #06b6d4;
+  
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #3b82f6;
+
+  --font-main: 'Outfit', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-neon: 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-main);
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Blobs for Visual Depth */
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-purple);
+  top: -100px;
+  left: -100px;
+  animation: float-blob 20s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: var(--accent-pink);
+  bottom: -150px;
+  right: -100px;
+  animation: float-blob 25s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes float-blob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(100px, 50px) scale(1.1); }
+}
+
+/* Container */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 95%;
+  max-width: 1000px;
+  height: auto;
+  min-height: 650px;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Header & Tabs */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  font-size: 28px;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulse-slow 3s infinite alternate;
+}
+
+@keyframes pulse-slow {
+  0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(168, 85, 247, 0.4)); }
+  100% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.7)); }
+}
+
+.logo h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(to right, #ffffff, var(--text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tab-navigation {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-btn.active {
+  color: var(--text-primary);
+  background: var(--primary-gradient);
+  box-shadow: var(--shadow-neon);
+}
+
+/* Main Content Styles */
+.app-main {
+  flex-grow: 1;
+  position: relative;
+  min-height: 420px;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.4s ease-out forwards;
+  height: 100%;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass Card Component */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 24px;
+  transition: var(--transition-smooth);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--glass-bg-hover);
+}
+
+.glass-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+}
+
+/* 1. CLOCK TAB STYLING */
+.clock-display-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+/* Analog Clock */
+.analog-clock {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.6);
+  border: 4px solid var(--glass-border);
+  box-shadow: inset 0 4px 20px rgba(0,0,0,0.5), var(--shadow-neon);
+  position: relative;
+}
+
+.clock-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  border-radius: 6px;
+  transform-origin: bottom center;
+  transition: transform 0.05s cubic-bezier(0.4, 2.08, 0.55, 0.44);
+}
+
+.hour-hand {
+  width: 5px;
+  height: 50px;
+  background: var(--text-primary);
+  margin-left: -2.5px;
+  z-index: 3;
+}
+
+.minute-hand {
+  width: 3.5px;
+  height: 75px;
+  background: var(--accent-purple);
+  margin-left: -1.75px;
+  z-index: 2;
+}
+
+.second-hand {
+  width: 1.5px;
+  height: 85px;
+  background: var(--accent-pink);
+  margin-left: -0.75px;
+  z-index: 1;
+}
+
+.center-nut {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  box-shadow: 0 0 8px rgba(255,255,255,0.8);
+}
+
+/* Clock Marks */
+.mark {
+  position: absolute;
+  color: var(--text-secondary);
+  font-weight: 800;
+  font-size: 14px;
+}
+.index-12 { top: 10px; left: 50%; transform: translateX(-50%); }
+.index-3 { right: 12px; top: 50%; transform: translateY(-50%); }
+.index-6 { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.index-9 { left: 12px; top: 50%; transform: translateY(-50%); }
+
+/* Digital Clock */
+.digital-clock {
+  text-align: center;
+}
+
+.time-text {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.5), 0 0 40px rgba(236, 72, 153, 0.3);
+  letter-spacing: 2px;
+}
+
+.date-text {
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 400;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+/* 2. ALARM TAB STYLING */
+.alarm-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 25px;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .alarm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Input Fields & Forms */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.input-group-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.input-sub-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+input[type="time"],
+input[type="text"],
+select,
+input[type="number"] {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: var(--transition-smooth);
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+input[type="text"]:focus,
+input[type="time"]:focus,
+select:focus,
+input[type="number"]:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+/* Weekday Selector */
+.weekday-selector {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.day-btn {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 8px 0;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.day-btn:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+}
+
+.day-btn.active {
+  background: var(--accent-purple);
+  color: #fff;
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+}
+
+/* Buttons */
+.primary-btn {
+  width: 100%;
+  background: var(--primary-gradient);
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-neon);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+/* Alarm List Items */
+.alarm-list-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 480px;
+}
+
+.alarm-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 5px;
+}
+
+.alarm-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.alarm-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--text-muted);
+  height: 200px;
+}
+
+.empty-state i {
+  font-size: 40px;
+}
+
+/* Alarm Card */
+.alarm-item-card {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.alarm-item-card:hover {
+  background: rgba(255,255,255,0.02);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.alarm-item-card.disabled {
+  opacity: 0.55;
+}
+
+.alarm-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alarm-item-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.alarm-item-time {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.alarm-item-period {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.alarm-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alarm-item-label {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.alarm-item-days {
+  font-size: 11px;
+  color: var(--accent-pink);
+  font-weight: 600;
+}
+
+.alarm-item-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255,255,255,0.1);
+  transition: .3s;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background: var(--primary-gradient);
+  border-color: transparent;
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+.delete-alarm-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 16px;
+  transition: var(--transition-smooth);
+  padding: 4px;
+}
+
+.delete-alarm-btn:hover {
+  color: var(--danger);
+  transform: scale(1.1);
+}
+
+/* 3. STOPWATCH STYLING */
+.stopwatch-container, .timer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.stopwatch-display {
+  padding: 30px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.sw-time {
+  font-family: var(--font-mono);
+  font-size: 68px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.sw-ms {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  color: var(--accent-cyan);
+  font-weight: 800;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  justify-content: center;
+}
+
+.ctrl-btn {
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.ctrl-btn.success { background: var(--success); box-shadow: 0 0 15px rgba(16, 185, 129, 0.2); }
+.ctrl-btn.danger { background: var(--danger); box-shadow: 0 0 15px rgba(239, 68, 68, 0.2); }
+.ctrl-btn.warning { background: var(--warning); box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+.ctrl-btn.secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--glass-border); }
+
+.ctrl-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.lap-list-wrapper {
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 15px;
+}
+
+.lap-list-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lap-list-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+
+.lap-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.lap-table th {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lap-table td {
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.lap-table tr:last-child td {
+  border-bottom: none;
+}
+
+.lap-table td:nth-child(2) {
+  font-family: var(--font-mono);
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.lap-table td:nth-child(3) {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+/* 4. TIMER STYLING */
+.timer-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.timer-wheel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 20px 30px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+}
+
+.timer-wheel-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-wheel-col input {
+  width: 70px;
+  font-size: 28px;
+  font-family: var(--font-mono);
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.timer-wheel-col span {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.timer-wheel-separator {
+  font-size: 28px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  padding-bottom: 20px;
+}
+
+.timer-running {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.timer-progress-ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.timer-countdown {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 0 15px rgba(236, 72, 153, 0.4);
+  z-index: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Permission Banner */
+.permission-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #93c5fd;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.permission-bar button {
+  background: #3b82f6;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.permission-bar button:hover {
+  background: #2563eb;
+}
+
+/* 5. ALARM OVERLAY MODAL (Ringing) */
+.alarm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: overlayFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.alarm-alert-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 28px;
+  padding: 45px 30px;
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: cardPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes cardPop {
+  from { transform: scale(0.9) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.alarm-bell-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 25px;
+  box-shadow: var(--shadow-neon);
+}
+
+.alarm-bell-icon i {
+  font-size: 40px;
+  color: white;
+}
+
+.ringing-animation {
+  animation: ring-swing 0.6s infinite alternate ease-in-out;
+}
+
+@keyframes ring-swing {
+  0% { transform: rotate(-15deg); }
+  100% { transform: rotate(15deg); }
+}
+
+.alarm-alert-card h2 {
+  font-family: var(--font-mono);
+  font-size: 58px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: white;
+  text-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+}
+
+.alarm-alert-card p {
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 35px;
+}
+
+.overlay-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.overlay-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.snooze-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.snooze-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.dismiss-btn {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: var(--shadow-neon);
+}
+
+.dismiss-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 25px rgba(236, 72, 153, 0.4);
+}
+
+/* Pulsing backdrop animation when alarm is ringing */
+.pulse-bg-alarm {
+  animation: backgroundPulse 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes backgroundPulse {
+  0% { background-color: rgba(9, 13, 22, 0.85); }
+  100% { background-color: rgba(147, 51, 234, 0.2); }
+}
